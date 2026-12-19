@@ -2,7 +2,7 @@
 import joblib
 
 from sklearn.datasets import fetch_california_housing
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error
 
@@ -16,12 +16,13 @@ Xtr, Xte, ytr, yte = train_test_split(
     random_state=42
 )
 
-model = RandomForestRegressor(
-    n_estimators=50,
-    max_depth=12,
-    random_state=42,
-    n_jobs=1
+model = GradientBoostingRegressor(
+    n_estimators=100,
+    max_depth=3,
+    learning_rate=0.1,
+    random_state=42
 )
+
 
 model.fit(Xtr, ytr)
 
